@@ -28,6 +28,11 @@ function collectDistAssetUrls(distDir: string): string[] {
 
 export default defineConfig(() => {
   return {
+    base: '/',
+    build: {
+      outDir: 'dist',
+      emptyOutDir: true,
+    },
     plugins: [
       react(),
       tailwindcss(),
