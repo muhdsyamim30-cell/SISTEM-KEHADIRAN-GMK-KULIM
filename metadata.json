@@ -1,0 +1,8 @@
+{
+  "name": "Gelanggang TPU · PSSGMK Kulim",
+  "description": "Sistem Pengurusan Gelanggang Silat PSSGMK Cawangan Kulim® — Rekod Kehadiran, Bayaran Harian, Resit PDF dan Gurulatih (Offline PWA).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

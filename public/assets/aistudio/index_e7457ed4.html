@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Sistem Pengurusan Gelanggang Silat PSSGMK Cawangan Kulim">
+<meta name="application-name" content="Gelanggang TPU">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gelanggang TPU">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Sistem Pengurusan Gelanggang Silat</title>
+<style>
+:root{--bg:#f4f4f1;--panel:#fff;--ink:#1d1d1b;--muted:#6d6d66;--gold:#b58a35;--line:#e5e2d9;--green:#26734d;--red:#a53c32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#171717;color:white;padding:18px 16px;border-bottom:4px solid var(--gold)}
+header h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:#d2c7a8;font-size:12px}
+.wrap{max-width:1050px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#242424;color:white;font-weight:650;cursor:pointer;font-size:14px}
+button.secondary,.btn.secondary{background:#ece9df;color:#282720}button.gold{background:var(--gold);color:#171717}
+button.danger{background:#a53c32}button:disabled{opacity:.45}
+.tab{white-space:nowrap;background:#e8e5dc;color:#282720}.tab.active{background:#242424;color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #00000008}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:#f4f1e8;border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9d5ca;border-radius:9px;background:white;color:#222;font:inherit}
+.row{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:135px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:#625e52;font-size:12px}
+.tablewrap{overflow:auto}.pill{display:inline-block;border-radius:30px;padding:3px 8px;background:#eee9dc;font-size:11px}
+.ok{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.person small{display:block;color:var(--muted)}
+.checkrow{display:flex;gap:8px;align-items:center}.checkrow input{width:auto}
+.notice{background:#fff7df;border:1px solid #ead8a2;padding:10px;border-radius:10px;font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.panel{border:0;box-shadow:none;padding:0}.print-only{display:block!important}}
+
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#111 0%,#24221d 65%,#111 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#splash .inner{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;gap:15px}
+#splash img{width:176px;height:auto;max-height:230px;object-fit:contain;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 35px #0008}
+#splash h1{font-size:21px;line-height:1.3;margin:4px 0 0;letter-spacing:.4px}
+#splash p{margin:0;color:#d8c99f;font-size:13px}
+#splash .start{margin-top:10px;min-width:190px;padding:14px 24px;border-radius:30px;background:#c29a48;color:#171717;font-size:16px}
+#splash .foot{font-size:11px;color:#aaa;margin-top:12px}
+
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="inner">
+    <img src="./assets/logo-pssgm.jpg" alt="Logo PSSGM">
+    <h1>SISTEM PENGURUSAN<br>GELANGGANG SILAT</h1>
+    <p>PSSGMK Cawangan Kulim · Gelanggang TPU</p>
+    <button class="start" id="startApp">MULA</button>
+    <button class="start" id="installApp" style="display:none;background:#eee;color:#171717;margin-top:0">PASANG APLIKASI</button>
+    <p id="installHelp" style="display:none;font-size:12px;line-height:1.5;color:#eee">Untuk pasang: buka menu ⋮ Chrome dan pilih “Install app” atau “Add to Home screen”.</p>
+    <div class="foot">Sistem pengurusan gelanggang · Offline</div>
+  </div>
+</div>
+
+<header><h1>GELANGGANG TPU · PENGURUSAN SILAT</h1><p>PSSGMK Cawangan Kulim · Sistem luar talian</p></header>
+<div class="wrap">
+<div class="notice no-print">Data disimpan dalam pelayar pada telefon ini sahaja. Gunakan <b>Backup Data</b> secara berkala. Untuk keselamatan, jangan kosongkan data pelayar atau nyahpasang pelayar sebelum membuat backup.</div>
+<div class="panel no-print" style="margin-top:12px">
+ <div class="row"><div><label>Jurulatih yang sedang menggunakan aplikasi</label><select id="coachSelect"></select></div><div><label>Urus profil jurulatih</label><button class="secondary" id="addCoach">+ Tambah jurulatih</button></div></div>
+ <div class="muted">Semua jurulatih menggunakan pangkalan data yang sama pada telefon ini. Nama jurulatih direkodkan pada transaksi.</div>
+</div>
+<nav class="tabs no-print" id="tabs">
+<button class="tab active" data-page="home">Utama</button><button class="tab" data-page="students">Pesilat</button><button class="tab" data-page="attendance">Kehadiran</button><button class="tab" data-page="payments">Bayaran</button><button class="tab" data-page="reports">Laporan</button><button class="tab" data-page="backup">Backup / Tetapan</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <div class="panel"><h2>Ringkasan gelanggang</h2><div class="grid">
+ <div class="stat"><b id="sStudents">0</b><span>Pesilat aktif</span></div><div class="stat"><b id="sToday">0</b><span>Hadir hari ini</span></div><div class="stat"><b id="sMonth">RM0.00</b><span>Kutipan bulan ini</span></div><div class="stat"><b id="sDue">RM0.00</b><span>Baki yuran kelas belum dibayar*</span></div>
+ </div><p class="muted">*Baki yuran kelas dikira berdasarkan kehadiran yang belum mempunyai bayaran kelas RM5. Yuran tahunan dipaparkan berasingan dalam senarai pesilat.</p></div>
+ <div class="panel"><h2>Tindakan pantas</h2><div class="actions"><button class="gold" onclick="go('attendance')">Rekod kehadiran</button><button class="secondary" onclick="go('payments')">Rekod bayaran</button><button class="secondary" onclick="go('reports')">Jana laporan bulanan</button></div></div>
+ <div class="panel"><h2>Aktiviti terkini</h2><div id="recent" class="muted">Belum ada rekod.</div></div>
+</section>
+<section id="students" class="page hidden">
+ <div class="panel"><h2>Daftar / kemas kini pesilat</h2><input type="hidden" id="studentId">
+ <div class="row"><div><label>Nama penuh</label><input id="stName" placeholder="Nama pesilat"></div><div><label>Umur</label><input id="stAge" type="number" min="1" placeholder="Umur"></div><div><label>Jantina</label><select id="stGender"><option>Lelaki</option><option>Perempuan</option></select></div></div>
+ <div class="row"><div><label>No. telefon penjaga / pesilat</label><input id="stPhone" placeholder="01X-XXXXXXX"></div><div><label>Status</label><select id="stActive"><option value="yes">Aktif</option><option value="no">Tidak aktif</option></select></div></div>
+ <div class="actions"><button class="gold" id="saveStudent">Simpan pesilat</button><button class="secondary" id="clearStudent">Kosongkan</button></div></div>
+ <div class="panel"><h2>Senarai pesilat</h2><input id="studentSearch" placeholder="Cari nama pesilat..."><div id="studentList"></div></div>
+</section>
+<section id="attendance" class="page hidden">
+ <div class="panel"><h2>Rekod kehadiran latihan</h2><div class="row"><div><label>Tarikh latihan</label><input type="date" id="attDate"></div><div><label>Catatan sesi (pilihan)</label><input id="attNote" placeholder="Contoh: Latihan asas / persediaan pertandingan"></div></div><p class="muted">Tanda status setiap pesilat. Kehadiran tidak secara automatik bermaksud bayaran sudah diterima.</p><div id="attendanceList"></div><div class="actions"><button class="gold" id="saveAttendance">Simpan kehadiran</button></div></div>
+</section>
+<section id="payments" class="page hidden">
+ <div class="two">
+ <div class="panel"><h2>Rekod bayaran</h2><label>Pesilat</label><select id="payStudent"></select><div class="row"><div><label>Jenis bayaran</label><select id="payType"><option value="class">Bayaran kelas</option><option value="annual">Yuran tahunan</option><option value="other">Lain-lain</option></select></div><div><label>Jumlah (RM)</label><input type="number" id="payAmount" min="0.01" step="0.01" value="5"></div></div><div class="row"><div><label>Tarikh bayaran</label><input type="date" id="payDate"></div><div><label>Kaedah</label><select id="payMethod"><option>Tunai</option><option>Pindahan bank</option><option>Lain-lain</option></select></div></div><label>Catatan / rujukan kelas (pilihan)</label><input id="payNote" placeholder="Contoh: Bayaran kelas 2 Disember"><div class="actions"><button class="gold" id="savePayment">Simpan & jana resit</button></div></div>
+ <div class="panel"><h2>Ringkasan bayaran</h2><div id="paymentSummary" class="muted">Pilih pesilat untuk melihat ringkasan.</div></div>
+ </div>
+ <div class="panel"><h2>Sejarah transaksi</h2><div id="paymentList"></div></div>
+</section>
+<section id="reports" class="page hidden">
+ <div class="panel no-print"><h2>Jana laporan</h2><div class="row"><div><label>Bulan</label><select id="reportMonth"></select></div><div><label>Tahun</label><input id="reportYear" type="number" min="2020" max="2100"></div></div><div class="actions"><button class="gold" id="makeReport">Jana laporan</button><button class="secondary" id="printReport">Cetak / Simpan PDF</button><button class="secondary" id="csvReport">Eksport Excel (CSV)</button></div></div>
+ <div id="reportOutput" class="panel"><p class="muted">Pilih bulan dan tahun, kemudian tekan Jana Laporan.</p></div>
+</section>
+<section id="backup" class="page hidden">
+ <div class="panel"><h2>Tetapan yuran</h2><div class="row"><div><label>Bayaran setiap kelas (RM)</label><input id="feeClass" type="number" step=".01" min="0"></div><div><label>Yuran tahunan (RM)</label><input id="feeAnnual" type="number" step=".01" min="0"></div></div><button class="gold" id="saveSettings">Simpan tetapan</button></div>
+ <div class="panel"><h2>Backup dan pemulihan</h2><p class="muted">Eksport semua pesilat, jurulatih, kehadiran, transaksi dan tetapan sebagai fail JSON. Simpan fail ini di tempat selamat.</p><div class="actions"><button class="gold" id="exportBackup">Muat turun backup JSON</button><label class="btn secondary" style="display:inline-block">Import backup JSON<input type="file" id="importBackup" accept=".json,application/json" hidden></label></div><p class="muted">Import akan menggantikan data semasa. Buat backup dahulu sebelum import.</p></div>
+ <div class="panel"><h2>Maklumat aplikasi</h2><p>Versi 1.0 · Offline · Simpanan setempat pada peranti.</p><button class="danger" id="wipeData">Padam semua data</button></div>
+</section>
+</main>
+<footer>Gelanggang TPU · Sistem pengurusan dalaman · Pastikan backup dibuat secara berkala.</footer>
+</div>
+<script>
+
+const splashEl=document.getElementById('splash');
+document.getElementById('startApp').addEventListener('click',()=>{splashEl.style.display='none';});
+
+const KEY='gelanggangTPU_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'RM'+Number(n||0).toFixed(2);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blank=()=>({coaches:['Jurulatih 1'],activeCoach:'Jurulatih 1',students:[],attendance:[],payments:[],settings:{classFee:5,annualFee:40}});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){db=blank()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));el(page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='attendance')renderAttendance();if(page==='payments')renderPayments();if(page==='reports'){}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function activeStudents(){return db.students.filter(s=>s.active!=='no')}
+function renderCoaches(){el('coachSelect').innerHTML=db.coaches.map(c=>`<option ${c===db.activeCoach?'selected':''}>${esc(c)}</option>`).join('');}
+el('coachSelect').onchange=e=>{db.activeCoach=e.target.value;persist()};
+el('addCoach').onclick=()=>{let n=prompt('Nama jurulatih:');if(n&&n.trim()){n=n.trim();if(!db.coaches.includes(n))db.coaches.push(n);db.activeCoach=n;persist()}};
+function renderHome(){
+ let month=today().slice(0,7),attToday=db.attendance.find(a=>a.date===today());
+ el('sStudents').textContent=activeStudents().length;
+ el('sToday').textContent=attToday?attToday.records.filter(r=>r.status==='Hadir').length:0;
+ el('sMonth').textContent=money(db.payments.filter(p=>p.date.startsWith(month)).reduce((s,p)=>s+p.amount,0));
+ let due=db.attendance.reduce((s,a)=>s+a.records.filter(r=>r.status==='Hadir'&&!db.payments.some(p=>p.type==='class'&&p.studentId===r.studentId&&p.note===('Kelas '+a.date))).length*db.settings.classFee,0);
+ el('sDue').textContent=money(due);
+ let recent=[...db.payments].slice(-5).reverse();
+ el('recent').innerHTML=recent.length?recent.map(p=>`<div class="person"><div><b>${esc(studentName(p.studentId))}</b><small>${esc(p.date)} · ${esc(p.typeLabel||typeName(p.type))} · ${esc(p.coach)}</small></div><b>${money(p.amount)}</b></div>`).join(''):'Belum ada transaksi.';
+}
+function studentName(id){return db.students.find(s=>s.id===id)?.name||'Pesilat dipadam'}
+function renderStudents(){
+ let q=el('studentSearch').value.toLowerCase();
+ let arr=db.students.filter(s=>s.name.toLowerCase().includes(q));
+ el('studentList').innerHTML=arr.length?arr.map(s=>`<div class="person"><div><b>${esc(s.name)}</b><small>${esc(s.age||'-')} tahun · ${esc(s.gender||'-')} · ${s.active==='no'?'Tidak aktif':'Aktif'} · ${esc(s.phone||'Tiada telefon')}</small></div><div class="actions"><button class="secondary" onclick="editStudent('${s.id}')">Edit</button><button class="danger" onclick="deleteStudent('${s.id}')">Padam</button></div></div>`).join(''):'<p class="muted">Tiada pesilat.</p>';
+}
+el('studentSearch').oninput=renderStudents;
+function clearStudent(){['studentId','stName','stAge','stPhone'].forEach(i=>el(i).value='');el('stGender').value='Lelaki';el('stActive').value='yes'}
+el('clearStudent').onclick=clearStudent;
+el('saveStudent').onclick=()=>{let name=el('stName').value.trim();if(!name)return alert('Masukkan nama pesilat.');let id=el('studentId').value;let s={id:id||uid(),name,age:el('stAge').value,gender:el('stGender').value,phone:el('stPhone').value.trim(),active:el('stActive').value};if(id)db.students=db.students.map(x=>x.id===id?s:x);else db.students.push(s);clearStudent();persist()};
+window.editStudent=id=>{let s=db.students.find(x=>x.id===id);if(!s)return;el('studentId').value=s.id;el('stName').value=s.name;el('stAge').value=s.age;el('stGender').value=s.gender;el('stPhone').value=s.phone;el('stActive').value=s.active;window.scrollTo(0,0)};
+window.deleteStudent=id=>{if(confirm('Padam pesilat ini? Rekod sejarah transaksi dikekalkan.')){db.students=db.students.filter(s=>s.id!==id);persist()}};
+function renderAttendance(){
+ let date=el('attDate').value||today();el('attDate').value=date;
+ let existing=db.attendance.find(a=>a.date===date);
+ el('attNote').value=existing?.note||'';
+ let records=existing?.records||[];
+ el('attendanceList').innerHTML=activeStudents().length?activeStudents().map(s=>{let r=records.find(x=>x.studentId===s.id);let st=r?.status||'Tidak hadir';return `<div class="person"><div><b>${esc(s.name)}</b><small>${esc(s.age||'-')} tahun · ${esc(s.gender||'-')}</small></div><select data-st="${s.id}" style="max-width:155px"><option ${st==='Hadir'?'selected':''}>Hadir</option><option ${st==='Tidak hadir'?'selected':''}>Tidak hadir</option><option ${st==='Cuti'?'selected':''}>Cuti</option></select></div>`}).join(''):'<p class="muted">Daftar pesilat dahulu.</p>';
+}
+el('attDate').value=today();el('attDate').onchange=renderAttendance;
+el('saveAttendance').onclick=()=>{let date=el('attDate').value;if(!date)return alert('Pilih tarikh.');let records=[...document.querySelectorAll('[data-st]')].map(x=>({studentId:x.dataset.st,status:x.value}));let obj={date,note:el('attNote').value,coach:db.activeCoach,records};let i=db.attendance.findIndex(a=>a.date===date);if(i>=0)db.attendance[i]=obj;else db.attendance.push(obj);persist();alert('Kehadiran berjaya disimpan.')};
+function typeName(t){return t==='class'?'Bayaran kelas':t==='annual'?'Yuran tahunan':'Lain-lain'}
+function renderPayments(){
+ el('payStudent').innerHTML=activeStudents().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ el('payDate').value=el('payDate').value||today();
+ updatePaySummary();
+ el('paymentList').innerHTML=db.payments.length?'<div class="tablewrap"><table><thead><tr><th>Tarikh</th><th>Pesilat</th><th>Jenis</th><th>Jumlah</th><th>Jurulatih</th><th>Resit</th></tr></thead><tbody>'+[...db.payments].reverse().map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(studentName(p.studentId))}</td><td>${esc(typeName(p.type))}</td><td>${money(p.amount)}</td><td>${esc(p.coach)}</td><td><button class="secondary" onclick="receipt('${p.id}')">Cetak</button></td></tr>`).join('')+'</tbody></table></div>':'<p class="muted">Belum ada bayaran direkodkan.</p>';
+}
+el('payStudent').onchange=updatePaySummary;
+el('payType').onchange=()=>el('payAmount').value=el('payType').value==='class'?db.settings.classFee:el('payType').value==='annual'?db.settings.annualFee:'0';
+function updatePaySummary(){let id=el('payStudent').value;let ps=db.payments.filter(p=>p.studentId===id);let total=ps.reduce((s,p)=>s+p.amount,0);let annual=ps.filter(p=>p.type==='annual').reduce((s,p)=>s+p.amount,0);el('paymentSummary').innerHTML=id?`<b>${esc(studentName(id))}</b><p>Jumlah bayaran terkumpul: <b>${money(total)}</b></p><p>Yuran tahunan dibayar: <b>${money(annual)}</b> daripada ${money(db.settings.annualFee)}</p><p>Transaksi: ${ps.length}</p>`:'Pilih pesilat untuk melihat ringkasan.'}
+el('savePayment').onclick=()=>{let studentId=el('payStudent').value,amount=Number(el('payAmount').value),date=el('payDate').value;if(!studentId)return alert('Daftar dan pilih pesilat dahulu.');if(!(amount>0)||!date)return alert('Semak jumlah dan tarikh bayaran.');let type=el('payType').value;let p={id:uid(),studentId,amount,date,type,method:el('payMethod').value,note:el('payNote').value.trim(),coach:db.activeCoach};db.payments.push(p);persist();receipt(p.id);el('payNote').value=''};
+window.receipt=id=>{let p=db.payments.find(x=>x.id===id);if(!p)return;let s=db.students.find(x=>x.id===p.studentId);let w=window.open('','_blank');if(!w)return alert('Benarkan pop-up untuk cetak resit.');w.document.write(`<html><head><title>Resit Bayaran</title><style>body{font:15px Arial;padding:30px;max-width:650px;margin:auto;color:#222}.line{border-bottom:1px solid #aaa;padding:9px 0}.big{font-size:23px;font-weight:bold;margin:20px 0}.muted{color:#666;font-size:12px}@media print{button{display:none}}</style></head><body><h2>RESIT BAYARAN GELANGGANG TPU</h2><p>PSSGMK Cawangan Kulim</p><hr><div class="line">No. resit: ${esc(p.id)}</div><div class="line">Tarikh: ${esc(p.date)}</div><div class="line">Nama pesilat: ${esc(s?.name||'Pesilat')}</div><div class="line">Jenis bayaran: ${esc(typeName(p.type))}</div><div class="line">Kaedah: ${esc(p.method)}</div><div class="line">Catatan: ${esc(p.note||'-')}</div><div class="big">Jumlah diterima: ${money(p.amount)}</div><div class="line">Diterima oleh: ${esc(p.coach)}</div><p class="muted">Resit dijana oleh Sistem Pengurusan Gelanggang Silat.</p><button onclick="window.print()">Cetak / Simpan PDF</button></body></html>`);w.document.close()};
+function renderReport(){
+ let ym=el('reportYear').value+'-'+el('reportMonth').value;
+ let sessions=db.attendance.filter(a=>a.date.startsWith(ym)).sort((a,b)=>a.date.localeCompare(b.date));
+ let payments=db.payments.filter(p=>p.date.startsWith(ym));
+ let total=payments.reduce((s,p)=>s+p.amount,0),classTotal=payments.filter(p=>p.type==='class').reduce((s,p)=>s+p.amount,0),annualTotal=payments.filter(p=>p.type==='annual').reduce((s,p)=>s+p.amount,0);
+ let present=sessions.reduce((s,a)=>s+a.records.filter(r=>r.status==='Hadir').length,0);
+ let rows=db.students.map(st=>{let ar=sessions.flatMap(a=>a.records.filter(r=>r.studentId===st.id));let paid=payments.filter(p=>p.studentId===st.id);return {st,yes:ar.filter(r=>r.status==='Hadir').length,no:ar.filter(r=>r.status==='Tidak hadir').length,leave:ar.filter(r=>r.status==='Cuti').length,paid:paid.reduce((s,p)=>s+p.amount,0),annual:db.payments.filter(p=>p.studentId===st.id&&p.type==='annual').reduce((s,p)=>s+p.amount,0)}}).filter(x=>x.yes+x.no+x.leave||x.paid);
+ let html=`<div id="printArea"><h2>LAPORAN BULANAN GELANGGANG TPU</h2><p>PSSGMK Cawangan Kulim · Bulan ${ym}</p><div class="grid"><div class="stat"><b>${sessions.length}</b><span>Sesi latihan</span></div><div class="stat"><b>${present}</b><span>Jumlah kehadiran</span></div><div class="stat"><b>${money(total)}</b><span>Jumlah kutipan</span></div><div class="stat"><b>${money(classTotal)}</b><span>Kutipan kelas</span></div><div class="stat"><b>${money(annualTotal)}</b><span>Kutipan tahunan</span></div></div><h3>Rekod setiap pesilat</h3><div class="tablewrap"><table><thead><tr><th>Nama pesilat</th><th>Hadir</th><th>Tidak hadir</th><th>Cuti</th><th>Kutipan bulan ini</th><th>Yuran tahunan terkumpul</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.st.name)}</td><td>${x.yes}</td><td>${x.no}</td><td>${x.leave}</td><td>${money(x.paid)}</td><td>${money(x.annual)}</td></tr>`).join('')}</tbody></table></div><h3>Pecahan kutipan mengikut tarikh</h3><div class="tablewrap"><table><thead><tr><th>Tarikh</th><th>Jenis bayaran</th><th>Pesilat</th><th>Jumlah</th><th>Diterima oleh</th></tr></thead><tbody>${payments.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(typeName(p.type))}</td><td>${esc(studentName(p.studentId))}</td><td>${money(p.amount)}</td><td>${esc(p.coach)}</td></tr>`).join('')||'<tr><td colspan="5">Tiada kutipan.</td></tr>'}</tbody></table></div><p class="muted">Dijana pada ${new Date().toLocaleString('ms-MY')} · Data berdasarkan rekod aplikasi.</p><p style="margin-top:35px">Disediakan oleh: ____________________ &nbsp;&nbsp; Disahkan oleh: ____________________</p></div>`;
+ el('reportOutput').innerHTML=html;
+}
+el('reportMonth').innerHTML=Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">${new Date(2020,i,1).toLocaleString('ms-MY',{month:'long'})}</option>`).join('');
+el('reportMonth').value=String(new Date().getMonth()+1).padStart(2,'0');el('reportYear').value=new Date().getFullYear();
+el('makeReport').onclick=renderReport;
+el('printReport').onclick=()=>{if(!el('reportOutput').querySelector('#printArea'))renderReport();window.print()};
+el('csvReport').onclick=()=>{let ym=el('reportYear').value+'-'+el('reportMonth').value;let lines=[['Tarikh','Nama pesilat','Jenis bayaran','Jumlah RM','Kaedah','Jurulatih']];db.payments.filter(p=>p.date.startsWith(ym)).forEach(p=>lines.push([p.date,studentName(p.studentId),typeName(p.type),p.amount,p.method,p.coach]));let csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(csv,'laporan-kutipan-'+ym+'.csv','text/csv;charset=utf-8')};
+function download(content,name,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+el('saveSettings').onclick=()=>{db.settings.classFee=Number(el('feeClass').value)||0;db.settings.annualFee=Number(el('feeAnnual').value)||0;persist();alert('Tetapan disimpan.')};
+el('exportBackup').onclick=()=>download(JSON.stringify(db,null,2),'backup-gelanggang-tpu-'+today()+'.json','application/json');
+el('importBackup').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.students||!x.payments||!x.attendance||!x.coaches)throw Error();if(confirm('Import akan menggantikan semua data semasa. Teruskan?')){db=x;persist();alert('Backup berjaya dipulihkan.')}}catch(err){alert('Fail backup tidak sah.')}e.target.value=''};
+el('wipeData').onclick=()=>{if(confirm('AMARAN: Padam semua pesilat, kehadiran dan transaksi daripada telefon ini? Buat backup dahulu.')){localStorage.removeItem(KEY);db=blank();persist();alert('Data setempat telah dipadam.')}};
+function renderAll(){renderCoaches();renderHome();renderStudents();renderPayments();el('feeClass').value=db.settings.classFee;el('feeAnnual').value=db.settings.annualFee}
+renderAll();
+</script>
+
+<script>
+// PWA: daftar service worker untuk sokongan luar talian dan pemasangan.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Service worker:", err));
+  });
+}
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installApp");
+const installHelp = document.getElementById("installHelp");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.style.display = "block";
+});
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      if (installHelp) installHelp.style.display = "block";
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.style.display = "none";
+  });
+}
+window.addEventListener("appinstalled", () => {
+  if (installButton) installButton.style.display = "none";
+  if (installHelp) installHelp.style.display = "none";
+});
+</script>
+</body></html>
