@@ -1,15 +1,18 @@
 const CACHE_VERSION = '__SW_CACHE_VERSION__';
 const CACHE_NAME =
   CACHE_VERSION === '__SW_CACHE_VERSION__'
-    ? 'spgs-gmk-kulim-dev-v1'
-    : 'spgs-gmk-kulim-' + CACHE_VERSION;
+    ? 'gmk-kulim-dev-v1'
+    : 'gmk-kulim-' + CACHE_VERSION;
 
-const STATIC_ASSETS = [
+const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
+];
+
+const EXTRA_ASSETS = [
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
   '/favicon.ico',
@@ -19,19 +22,19 @@ const STATIC_ASSETS = [
 
 const BUILD_ASSETS = [];
 
-const PRECACHE_URLS = Array.from(new Set([...STATIC_ASSETS, ...BUILD_ASSETS]));
-
 self.addEventListener('install', (event) => {
+  const extraUrls = Array.from(new Set([...EXTRA_ASSETS, ...BUILD_ASSETS]));
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) =>
-        Promise.all(
-          PRECACHE_URLS.map((url) =>
+      .then(async (cache) => {
+        await cache.addAll(CORE_ASSETS);
+        await Promise.all(
+          extraUrls.map((url) =>
             cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined)
           )
-        )
-      )
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -43,7 +46,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('spgs-gmk-kulim-') && key !== CACHE_NAME)
+            .filter(
+              (key) =>
+                (key.startsWith('gmk-kulim-') || key.startsWith('spgs-gmk-kulim-')) &&
+                key !== CACHE_NAME
+            )
             .map((key) => caches.delete(key))
         )
       )
@@ -62,7 +69,7 @@ self.addEventListener('fetch', (event) => {
 
   if (!isSameOrigin && !isGoogleFonts) return;
 
-  // Navigation requests (HTML): serve cached app shell immediately offline, refresh in background/network-first
+  // Navigation requests (HTML): network-first with instant offline cache fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -80,7 +87,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets (JS, CSS, PNG, JPEG, ICO, manifest.json, fonts): cache-first with network fallback + caching
+  // Static & bundled assets (JS, CSS, icons, images, manifest, fonts): cache-first with network populate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {

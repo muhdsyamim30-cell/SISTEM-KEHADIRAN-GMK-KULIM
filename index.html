@@ -9,12 +9,12 @@
     <meta property="og:description" content="Sistem Pengurusan Gelanggang Silat PSSGMK® Cawangan Kulim — Rekod Kehadiran, Bayaran Harian, Resit PDF dan Gurulatih (Offline PWA)." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="application-name" content="SPGS GMK KULIM" />
+    <meta name="theme-color" content="#141414" />
+    <meta name="application-name" content="GMK Kulim" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="SPGS GMK KULIM" />
+    <meta name="apple-mobile-web-app-title" content="GMK Kulim" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -27,12 +27,5 @@
   <body class="bg-[#F6F6F4] text-[#171715] antialiased selection:bg-[#C29A48]/25">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
-        });
-      }
-    </script>
   </body>
 </html>

@@ -55,7 +55,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
                     Pasang ke Skrin Utama
                   </h3>
                   <p className="text-xs text-[#6D6C65]">
-                    Ikon SPGS GMK KULIM · Guna secara offline
+                    Ikon GMK Kulim · Guna secara offline
                   </p>
                 </div>
               </div>

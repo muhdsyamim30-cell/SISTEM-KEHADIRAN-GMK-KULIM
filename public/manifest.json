@@ -1,15 +1,15 @@
 {
   "id": "/",
   "name": "Sistem Pengurusan Gelanggang Silat",
-  "short_name": "SPGS GMK KULIM",
+  "short_name": "GMK Kulim",
   "description": "Sistem Pengurusan Gelanggang Silat PSSGMK® Cawangan Kulim (Offline PWA).",
   "lang": "ms",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "icons": [
     {
       "src": "/icon-192.png",
